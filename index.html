@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sasando NTT — Eksplorasi Budaya Digital</title>
+<meta name="description" content="Website interaktif untuk mengenal Sasando, alat musik petik tradisional dari Pulau Rote, Nusa Tenggara Timur.">
+<meta name="theme-color" content="#1f1712">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1712'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f0b878' font-family='Georgia'%3ES%3C/text%3E%3C/svg%3E">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Stylesheet Utama -->
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- LIBRARY 3D, PBR LIGHTING & QR DETECTOR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</head>
+
+<body class="page-beranda">
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<noscript>
+  <div style="position:fixed;bottom:0;left:0;right:0;background:#1f1712;color:#fbf7f0;padding:12px;text-align:center;z-index:9999;font-family:system-ui,sans-serif;">
+    ⚠️ Aktifkan JavaScript untuk menikmati model 3D Sasando, AR, VR, dan fitur interaktif lainnya.
+  </div>
+</noscript>
+
+<div class="app-shell">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigasi samping">
+    <a class="brand" href="#beranda" aria-label="Sasando NTT — ke beranda">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcXsj1uLSAfySAnoUGmaUQrqNqTxxF6x9_cZyAI8LIEQ&s=10" alt="Logo Sasando" class="brand-logo">
+      <span class="brand-text">SASANDO NTT<small>EKSPLORASI BUDAYA DIGITAL</small></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Menu utama">
+      <a class="nav-link" href="#beranda"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span> Beranda <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#tentang"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span> Tentang Sasando <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#ar-vr"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="3"></rect><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="12" r="2"></circle></svg></span> AR &amp; VR <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#eksplorasi-3d"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span> Marker 3D <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#lab-virtual"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6.5l4 10a2 2 0 0 1-1.8 2.9H6.8a2 2 0 0 1-1.8-2.9l4-10V3z"></path><line x1="8" y1="3" x2="16" y2="3"></line><line x1="7" y1="14" x2="17" y2="14"></line></svg></span> LAB Virtual <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#sasando-virtual"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg></span> Sasando Virtual <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#belajar"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2" ry="2"></rect><polygon points="22 8 16 12 22 16 22 8"></polygon></svg></span> Video Interaktif <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#lagu-daerah"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></span> Lagu Daerah <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#tentang-kelompok"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span> Tentang Kelompok <span class="nav-arrow" aria-hidden="true">→</span></a>
+      <a class="nav-link" href="#asisten"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8" y2="16"></line><line x1="16" y1="16" x2="16" y2="16"></line></svg></span> Asisten AI <span class="nav-arrow" aria-hidden="true">→</span></a>
+    </nav>
+
+    <div class="sidebar-credit">HYPERMEDIA KELOMPOK 12<br>ITAF KUPANG</div>
+  </aside>
+
+  <div class="content-shell">
+    <header class="mobile-topbar">
+      <a class="mobile-brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true">S<span>♪</span></span>
+        <span class="brand-text">SASANDO NTT</span>
+      </a>
+      <button class="mobile-menu-button" id="mobile-menu-button" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Buka navigasi">☰</button>
+    </header>
+
+    <div class="page-topline">
+      <span>SASANDO NTT <b>/</b> BERANDA</span>
+      <span class="topline-status"><i></i>Warisan musik Pulau Rote, NTT</span>
+    </div>
+
+    <main class="main-content" id="konten" tabindex="-1">
+      <!-- ===== 1. HALAMAN BERANDA ===== -->
+      <div class="spa-page" data-page="beranda" data-title="Beranda">
+        <section class="hero" aria-labelledby="judul-beranda">
+          <div class="hero-copy reveal">
+            <div class="eyebrow"><span class="eyebrow-line"></span>KEARIFAN LOKAL NUSA TENGGARA TIMUR</div>
+            <h1 id="judul-beranda">Mari Mengenal Sasando, Musik Tradisional Asal Rote NTT.</h1>
+            <p>Jelajahi bentuk, bunyi, dan cara memainkan alat musik petik tradisional dari Pulau Rote melalui foto, video berkuis, audio, AR &amp; VR, model 3D 360°, dan asisten digital yang ramah dibaca.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#belajar">Mulai Belajar <span aria-hidden="true">→</span></a>
+              <a class="btn btn-outline" href="#tentang">Kenali Sasando</a>
+            </div>
+            <p class="hero-note">Mari lestarikan warisan budaya NTT · Mulai petualanganmu menelusuri jejak sejarah, kisah masa lalu, dan keindahan nada dari musik Sasando yang berasal dari Pulau Rote.</p>
+          </div>
+          <div class="hero-art reveal" style="--d:.12s">
+            <div class="hero-image-frame">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv7DB4tp3aLFIhGAc36x-4AZfiDKpto3TCXS7Q1EL_Ig&s=10" alt="Dua Sasando berdiri dengan latar kain tenun NTT berwarna cerah" loading="eager" decoding="async">
+            </div>
+            <div class="hero-stamp" aria-hidden="true">PULAU<br>ROTE</div>
+          </div>
+        </section>
+
+        <div class="stats-row reveal" role="list">
+          <div role="listitem"><strong data-count="3">3</strong><span>Video pembelajaran</span></div>
+          <div role="listitem"><strong data-count="30">30</strong><span>Kuis checkpoint</span></div>
+          <div role="listitem"><strong data-count="3">3</strong><span>Bagian utama alat</span></div>
+          <div role="listitem"><strong data-count="4">4</strong><span>Mode tampilan adaptif</span></div>
+        </div>
+
+        <section class="section-block" aria-labelledby="judul-fitur">
+          <div class="section-heading reveal">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>JELAJAHI</div><h2 id="judul-fitur">Tiga Cara Mengenal Sasando</h2></div>
+            <p>Mulai dari cerita dan fakta, lanjut mengamati bagian alat dalam 3D &amp; XR, lalu uji pemahamanmu lewat video berkuis.</p>
+          </div>
+          <div class="feature-grid">
+            <a class="feature-card feature-dark reveal" href="#ar-vr">
+              <span class="feature-no">01</span><span class="feature-icon" aria-hidden="true">🥽</span><h3>Sasando XR (AR &amp; VR)</h3><p>Pindai QR Code untuk memunculkan Sasando di kamera AR atau masuki panggung senja Sabana Pulau Rote 360°.</p><span class="feature-link">Buka AR &amp; VR →</span>
+            </a>
+            <a class="feature-card feature-orange reveal" style="--d:.08s" href="#eksplorasi-3d">
+              <span class="feature-no">02</span><span class="feature-icon" aria-hidden="true">◎</span><h3>Marker 3D (360°)</h3><p>Putar model 3D Sasando asli dari segala arah, amati dawai dan haik lontar, serta petik 14 senarnya.</p><span class="feature-link">Jelajahi 3D →</span>
+            </a>
+            <a class="feature-card feature-cream reveal" style="--d:.16s" href="#belajar">
+              <span class="feature-no">03</span><span class="feature-icon" aria-hidden="true">▶</span><h3>Belajar Interaktif</h3><p>Tonton video, jawab kuis di setiap checkpoint, dan kumpulkan poin pemahamanmu.</p><span class="feature-link">Mulai video →</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-jalur">
+          <div class="section-heading reveal">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>JALUR BELAJAR</div><h2 id="judul-jalur">Dari kenal sampai paham</h2></div>
+            <p>Setiap video terbuka setelah semua checkpoint video sebelumnya dijawab dengan benar.</p>
+          </div>
+          <ol class="path-grid">
+            <li class="path-step reveal" style="--d:0s">
+              <span class="path-no">1</span><h3>Pengenalan Sasando</h3><p>Asal-usul, makna budaya, dan mengapa Sasando penting dilestarikan.</p><span class="path-meta">10 checkpoint · kuis pilihan ganda</span>
+            </li>
+            <li class="path-step reveal" style="--d:0.08s">
+              <span class="path-no">2</span><h3>Bagian-bagian Sasando</h3><p>Senar, haik (resonator daun lontar), dan rangka beserta fungsinya.</p><span class="path-meta">10 checkpoint · kuis pilihan ganda</span>
+            </li>
+            <li class="path-step reveal" style="--d:0.16s">
+              <span class="path-no">3</span><h3>Cara Memainkan Sasando</h3><p>Teknik dasar memetik, menjaga irama, dan merawat alat musik.</p><span class="path-meta">10 checkpoint · kuis pilihan ganda</span>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===== 2. HALAMAN TENTANG SASANDO ===== -->
+      <div class="spa-page" data-page="tentang" data-title="Tentang Sasando" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman">
+            <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Tentang Sasando</span>
+          </nav>
+          <div class="eyebrow"><span class="eyebrow-line"></span>MENGENAL SASANDO</div>
+          <h1>Tentang Sasando</h1>
+          <p>Empat babak perjalanan Sasando — dari legenda Sangguana hingga pelestarian di era modern. Klik kartu materi di bawah untuk membaca penjelasan lengkap atau gunakan tombol <strong>Tampilkan Semua Bab</strong>.</p>
+        </section>
+
+        <section class="chain-section reveal" aria-label="Rantai materi Sasando">
+          <div class="chain-scroll" id="chain-scroll" role="list">
+            <article class="chain-card is-reading" role="listitem" data-index="0" tabindex="0" aria-label="Materi 1: Sejarah dan Pengertian Sasando">
+              <div class="chain-thumb">
+                <img src="https://pagaralampos.disway.id/upload/8e4d8acc859573066771a9a36518fb7c.jpg" alt="Sasando tradisional dari Pulau Rote" loading="lazy">
+                <span class="chain-num">01</span>
+              </div>
+              <div class="chain-body">
+                <h3>Sejarah &amp; Pengertian</h3>
+                <p>Legenda Sangguana dan definisi Sasando sebagai alat musik petik dari Pulau Rote.</p>
+                <button class="btn btn-outline btn-small chain-next" type="button" data-open="0">Baca Materi →</button>
+              </div>
+            </article>
+            <span class="chain-link" aria-hidden="true">→</span>
+            <article class="chain-card" role="listitem" data-index="1" tabindex="0" aria-label="Materi 2: Bagian dan Cara Memainkan">
+              <div class="chain-thumb">
+                <img src="https://turisian.com/wp-content/uploads/2022/05/SasandoiStock.jpg" alt="Bagian-bagian Sasando" loading="lazy">
+                <span class="chain-num">02</span>
+              </div>
+              <div class="chain-body">
+                <h3>Bagian &amp; Cara Memainkan</h3>
+                <p>Senar, Haik, dan rangka — serta teknik petikan tangan kanan dan kiri.</p>
+                <button class="btn btn-outline btn-small chain-next" type="button" data-open="1">Baca Materi →</button>
+              </div>
+            </article>
+            <span class="chain-link" aria-hidden="true">→</span>
+            <article class="chain-card" role="listitem" data-index="2" tabindex="0" aria-label="Materi 3: Jenis dan Fungsi Budaya">
+              <div class="chain-thumb">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLsEy74O-x1SpAijNRmPRKVs5yK8j-1E6R5LhvoXSbdg&s=10" alt="Jenis-jenis Sasando" loading="lazy">
+                <span class="chain-num">03</span>
+              </div>
+              <div class="chain-body">
+                <h3>Jenis &amp; Fungsi Budaya</h3>
+                <p>Sasando Gong, Biola, Elektrik — dan perannya dalam upacara adat NTT.</p>
+                <button class="btn btn-outline btn-small chain-next" type="button" data-open="2">Baca Materi →</button>
+              </div>
+            </article>
+            <span class="chain-link" aria-hidden="true">→</span>
+            <article class="chain-card" role="listitem" data-index="3" tabindex="0" aria-label="Materi 4: Modern dan Pelestarian">
+              <div class="chain-thumb">
+                <img src="https://media.suara.com/pictures/970x544/2022/02/27/97668-ilustrasi-pria-memainkan-sasando-asal-nusa-tenggara-timur.jpg" alt="Sasando modern" loading="lazy">
+                <span class="chain-num">04</span>
+              </div>
+              <div class="chain-body">
+                <h3>Modern &amp; Pelestarian</h3>
+                <p>Transformasi Sasando elektrik, kolaborasi modern, dan upaya warisan budaya.</p>
+                <button class="btn btn-outline btn-small chain-next" type="button" data-open="3">Baca Materi →</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="reader-inline" id="reader-inline" aria-live="polite" aria-label="Materi terpilih">
+          <div class="reader-inline-head">
+            <span class="reader-eyebrow" id="reader-eyebrow">MATERI 1 DARI 4</span>
+            <div class="reader-head-actions">
+              <button class="btn btn-outline btn-small" id="reader-show-all" type="button">Tampilkan Semua Bab</button>
+              <button class="reader-close-inline" id="reader-close" type="button" aria-label="Tutup materi">✕ Tutup</button>
+            </div>
+          </div>
+
+          <div class="reader-inline-grid" id="reader-single-view">
+            <div class="reader-inline-hero">
+              <img id="reader-image" src="https://media.suara.com/pictures/970x544/2022/02/27/97668-ilustrasi-pria-memainkan-sasando-asal-nusa-tenggara-timur.jpg" alt="Sasando tradisional dari Pulau Rote">
+            </div>
+            <div class="reader-inline-body">
+              <h2 id="reader-title">Sejarah &amp; Pengertian Sasando</h2>
+              <div id="reader-content"></div>
+              <a class="reader-source-link" id="reader-source" href="https://id.wikipedia.org/wiki/Sasando" target="_blank" rel="noopener noreferrer">🔗 Buka sumber asli materi ini</a>
+            </div>
+          </div>
+
+          <div class="reader-all-chapters" id="reader-all-view" hidden></div>
+
+          <div class="reader-inline-nav">
+            <button class="btn btn-outline btn-small" id="reader-prev" type="button">← Sebelumnya</button>
+            <span class="reader-progress" id="reader-progress">1 / 4</span>
+            <button class="btn btn-outline btn-small" id="reader-next" type="button">Selanjutnya →</button>
+          </div>
+        </section>
+
+        <section class="bottom-quiz-section reveal" aria-label="Kuis pemahaman">
+          <div class="section-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>UJI PEMAHAMAN</div><h2>Kuis Singkat</h2></div>
+            <p>Jawab 15 pertanyaan untuk mengukur pemahamanmu tentang Sasando.</p>
+          </div>
+          <div id="bottom-quiz" class="bottom-quiz-card"></div>
+        </section>
+      </div>
+
+      <!-- ===== 3. HALAMAN AR & VR (SASANDO XR TERINTEGRASI LANGSUNG) ===== -->
+      <div class="spa-page" data-page="ar-vr" data-title="AR & VR" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman">
+            <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>AR &amp; VR (Sasando XR)</span>
+          </nav>
+          <div class="eyebrow"><span class="eyebrow-line"></span>AUGMENTED &amp; VIRTUAL REALITY</div>
+          <h1>Sasando XR — AR &amp; VR</h1>
+          <p>
+            Eksplorasi Alat Musik Petik Tradisional Pulau Rote dalam Realita Tertambah (AR) &amp; Realita Virtual (VR). Pindai kode QR untuk memunculkan Sasando asli di kamera Anda atau masuki panggung senja Sabana Pulau Rote 360°.
+          </p>
+        </section>
+
+        <!-- PANEL UTAMA SASANDO XR -->
+        <section class="xr-app-container reveal" id="xr-app-container">
+          <!-- Video Kamera AR -->
+          <video id="ar-video-feed" playsinline muted></video>
+          <canvas id="qr-hidden-canvas" style="display:none;"></canvas>
+
+          <!-- Canvas Three.js untuk Panggung VR 360° & Partikel Cahaya -->
+          <div id="three-canvas-container"></div>
+
+          <!-- Garis Pembagi Stereo VR Cardboard -->
+          <div id="vr-divider" class="vr-stereo-divider" hidden></div>
+
+          <!-- Kontainer Sasando SVG Asli Statis & Interaktif -->
+          <div id="sasando-stage-container" hidden>
+            <div id="sasando-authentic-wrapper" class="spawn-hidden">
+              <svg id="sasando-svg" viewBox="0 0 380 640" xmlns="http://www.w3.org/2000/svg" aria-label="Alat Musik Sasando Asli NTT">
+                <defs>
+                  <linearGradient id="lontarOuterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#C9A87C"/>
+                    <stop offset="35%" stop-color="#E7CFA8"/>
+                    <stop offset="75%" stop-color="#D7B688"/>
+                    <stop offset="100%" stop-color="#A88254"/>
+                  </linearGradient>
+                  <linearGradient id="lontarInnerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8C673E"/>
+                    <stop offset="40%" stop-color="#B99364"/>
+                    <stop offset="85%" stop-color="#DFC49B"/>
+                    <stop offset="100%" stop-color="#B0895A"/>
+                  </linearGradient>
+                  <linearGradient id="lontarRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F1DCBA"/>
+                    <stop offset="55%" stop-color="#D4B284"/>
+                    <stop offset="100%" stop-color="#9E784B"/>
+                  </linearGradient>
+                  <linearGradient id="bambooBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6B4223"/>
+                    <stop offset="28%" stop-color="#A66D3F"/>
+                    <stop offset="55%" stop-color="#C28754"/>
+                    <stop offset="85%" stop-color="#7D4E2A"/>
+                    <stop offset="100%" stop-color="#4A2B14"/>
+                  </linearGradient>
+                  <linearGradient id="carvedOrangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#9A3B16"/>
+                    <stop offset="35%" stop-color="#D96528"/>
+                    <stop offset="65%" stop-color="#E57A35"/>
+                    <stop offset="100%" stop-color="#7D2B0D"/>
+                  </linearGradient>
+                  <clipPath id="bambooTubeClip">
+                    <path d="M 164 252 L 214 256 L 194 522 L 138 516 Z"/>
+                  </clipPath>
+                </defs>
+
+                <!-- 1. Bayangan Alas -->
+                <ellipse cx="185" cy="616" rx="108" ry="12" fill="rgba(0, 0, 0, 0.58)"/>
+
+                <!-- 2. Mahkota Daun Lontar -->
+                <g id="sasando-crown">
+                  <path d="M 184 142 C 155 105, 132 58, 162 24 C 180 42, 186 92, 186 142 Z" fill="url(#lontarRibbonGrad)" stroke="#7D5A34" stroke-width="1.2"/>
+                  <path d="M 186 142 C 204 98, 224 62, 198 34 C 184 52, 184 96, 186 142 Z" fill="url(#lontarOuterGrad)" stroke="#7D5A34" stroke-width="1.2"/>
+                  <path d="M 184 144 C 170 95, 166 36, 184 12 C 202 36, 198 95, 186 144 Z" fill="url(#lontarRibbonGrad)" stroke="#7D5A34" stroke-width="1.3"/>
+                  <path d="M 184 146 C 142 142, 126 102, 152 84 C 174 72, 184 114, 185 146 Z" fill="url(#lontarOuterGrad)" stroke="#7D5A34" stroke-width="1.3"/>
+                  <path d="M 186 146 C 228 140, 244 98, 218 80 C 196 68, 186 112, 186 146 Z" fill="url(#lontarRibbonGrad)" stroke="#7D5A34" stroke-width="1.3"/>
+                  <path d="M 176 136 C 154 132, 146 108, 160 98 C 172 90, 178 115, 178 136 Z" fill="#2A1910" opacity="0.72"/>
+                  <path d="M 194 136 C 216 130, 224 106, 210 96 C 198 88, 192 114, 192 136 Z" fill="#2A1910" opacity="0.72"/>
+                  <path d="M 148 150 Q 186 140 226 150 L 232 184 Q 186 176 142 184 Z" fill="url(#lontarRibbonGrad)" stroke="#7A5630" stroke-width="1.4"/>
+                  <path d="M 182 144 L 190 144 L 191 180 L 181 180 Z" fill="#C49E6E" stroke="#7A5630" stroke-width="1"/>
+                </g>
+
+                <!-- 3. Haik (Resonator Daun Lontar) -->
+                <g id="sasando-haik">
+                  <path d="M 144 182 Q 186 174 230 182 C 282 285, 326 420, 286 525 C 266 565, 224 584, 178 584 L 116 580 C 122 465, 134 315, 144 182 Z" fill="url(#lontarOuterGrad)" stroke="#78532C" stroke-width="1.6"/>
+                  <path d="M 152 185 Q 186 179 220 185 C 262 282, 294 415, 260 515 C 242 552, 206 568, 166 568 L 128 564 C 134 452, 144 310, 152 185 Z" fill="url(#lontarInnerGrad)" stroke="#6E4A26" stroke-width="1.2"/>
+                  <path d="M 192 183 C 232 285, 264 415, 232 528" fill="none" stroke="#855E35" stroke-width="1.2" opacity="0.65"/>
+                  <path d="M 204 184 C 248 286, 282 418, 250 534" fill="none" stroke="#855E35" stroke-width="1.2" opacity="0.65"/>
+                  <path d="M 215 184 C 262 288, 300 420, 268 542" fill="none" stroke="#6E4A26" stroke-width="1.3" opacity="0.7"/>
+                  <path d="M 172 184 C 185 295, 195 425, 182 555" fill="none" stroke="#6E4A26" stroke-width="1.1" opacity="0.45"/>
+                  <rect x="102" y="554" width="80" height="26" rx="3" fill="url(#lontarRibbonGrad)" stroke="#78532C" stroke-width="1.4"/>
+                  <path d="M 182 574 C 228 574, 268 556, 286 524" fill="none" stroke="#5E3D1C" stroke-width="2.5"/>
+                </g>
+
+                <!-- 4. Dudukan Kayu & Tenun Ikat -->
+                <g id="sasando-pedestal">
+                  <rect x="178" y="576" width="66" height="36" fill="#5A361E" stroke="#2D180B" stroke-width="1.5"/>
+                  <rect x="178" y="576" width="66" height="8" fill="#3D2211"/>
+                  <rect x="108" y="582" width="76" height="34" fill="#17110E" stroke="#3D2618" stroke-width="1.5"/>
+                  <polygon points="146,586 156,599 146,612 136,599" fill="#C86D44" stroke="#E8C27A" stroke-width="1.2"/>
+                  <polygon points="146,592 151,599 146,606 141,599" fill="#231712"/>
+                  <path d="M 112 590 L 124 595 L 134 590 M 158 590 L 168 595 L 180 590" fill="none" stroke="#D99B26" stroke-width="1.5"/>
+                  <path d="M 112 608 L 124 603 L 134 608 M 158 608 L 168 603 L 180 608" fill="none" stroke="#C86D44" stroke-width="1.5"/>
+                </g>
+
+                <!-- 5. Tabung Bambu Berukir -->
+                <g id="sasando-bamboo-core">
+                  <ellipse cx="193" cy="198" rx="15" ry="18" fill="url(#bambooBodyGrad)" stroke="#4A2B14" stroke-width="1.4"/>
+                  <path d="M 180 194 Q 193 200 206 194" fill="none" stroke="#4A2B14" stroke-width="1.3"/>
+                  <path d="M 180 203 Q 193 209 206 203" fill="none" stroke="#4A2B14" stroke-width="1.2"/>
+                  <path d="M 177 216 L 208 219 L 211 256 L 168 252 Z" fill="url(#bambooBodyGrad)" stroke="#4A2B14" stroke-width="1.4"/>
+                  <g stroke="#2B2623" stroke-width="1.2">
+                    <rect x="148" y="232" width="24" height="5" rx="2" transform="rotate(14 148 232)" fill="#7A7571"/>
+                    <rect x="150" y="246" width="22" height="5" rx="2" transform="rotate(16 150 246)" fill="#5E5955"/>
+                    <rect x="206" y="238" width="24" height="5" rx="2" transform="rotate(-10 206 238)" fill="#7A7571"/>
+                    <rect x="204" y="264" width="22" height="5" rx="2" transform="rotate(12 204 264)" fill="#5E5955"/>
+                  </g>
+                  <g clip-path="url(#bambooTubeClip)">
+                    <rect x="130" y="248" width="95" height="280" fill="url(#bambooBodyGrad)"/>
+                    <rect x="130" y="255" width="95" height="26" fill="#E6B975"/>
+                    <path d="M 135 262 L 220 268 M 135 270 L 220 276 M 135 278 L 220 284" stroke="#2B160A" stroke-width="2.2"/>
+                    <rect x="130" y="284" width="95" height="158" fill="url(#carvedOrangeGrad)"/>
+                    <path d="M 135 294 L 220 301 M 135 304 L 220 311" stroke="#241208" stroke-width="2.5"/>
+                    <path d="M 135 299 L 220 306" stroke="#F4D399" stroke-width="2"/>
+                    <g transform="translate(179, 372) rotate(5)">
+                      <path d="M -10 -34 L 10 -34 L 10 -12 L 22 -12 L 22 12 L 10 12 L 10 34 L -10 34 L -10 12 L -22 12 L -22 -12 L -10 -12 Z" fill="#F0C882" stroke="#3B1A08" stroke-width="1.8"/>
+                      <path d="M -3 -9 L 3 -9 L 3 -3 L 9 -3 L 9 3 L 3 3 L 3 9 L -3 9 L -3 3 L -9 3 L -9 -3 L -3 -3 Z" fill="#1D5E43"/>
+                    </g>
+                    <rect x="130" y="422" width="95" height="88" fill="#E5B670"/>
+                    <path d="M 135 426 L 220 434 M 135 436 L 220 444" stroke="#241208" stroke-width="2.6"/>
+                    <path d="M 136 450 L 146 444 L 156 452 L 166 446 L 176 454 L 186 448 L 196 456 L 206 450" fill="none" stroke="#241208" stroke-width="2.4"/>
+                    <path d="M 136 462 L 215 470" stroke="#B84318" stroke-width="5"/>
+                    <path d="M 136 474 L 146 468 L 156 476 L 166 470 L 176 478 L 186 472 L 196 480 L 206 474" fill="none" stroke="#241208" stroke-width="2.4"/>
+                    <path d="M 136 488 L 215 496 M 136 498 L 215 506" stroke="#241208" stroke-width="2.5"/>
+                    <rect x="130" y="248" width="95" height="280" fill="url(#bambooBodyGrad)" opacity="0.28"/>
+                  </g>
+                  <path d="M 164 252 L 214 256 L 194 522 L 138 516 Z" fill="none" stroke="#3D210E" stroke-width="1.6"/>
+                  <path d="M 136 514 Q 166 508 196 518 L 192 544 Q 164 552 134 542 Z" fill="url(#bambooBodyGrad)" stroke="#3D210E" stroke-width="1.5"/>
+                  <ellipse cx="163" cy="547" rx="22" ry="7" fill="#59351B" stroke="#2D180B" stroke-width="1.4"/>
+                  <g fill="#5C361C" stroke="#291508" stroke-width="1.2">
+                    <polygon points="196,294 224,298 222,308 194,306"/>
+                    <polygon points="193,328 221,334 218,344 191,340"/>
+                    <polygon points="148,402 126,400 128,410 147,412"/>
+                    <polygon points="145,442 124,440 126,449 144,452"/>
+                  </g>
+                </g>
+
+                <!-- 6. Lapisan 14 Senar Interaktif -->
+                <g id="sasando-interactive-strings"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Menu Pilihan Mode AR & VR (Sasando XR) -->
+          <div id="reality-menu" class="xr-menu-overlay ikat-pattern">
+            <div class="xr-menu-header">
+              <span class="xr-badge">SASANDO XR • PULAU ROTE NTT</span>
+              <h2>Pilih Dimensi Realita Interaktif</h2>
+              <p>Gunakan tombol di bawah untuk memindai QR Marker AR, melakukan simulasi cepat, atau masuk ke Panggung Senja VR 360°.</p>
+            </div>
+
+            <div class="xr-grid">
+              <!-- Card AR -->
+              <article class="xr-card">
+                <span class="xr-badge">📱 MODE 01 • KAMERA &amp; QR</span>
+                <h2>Mode Augmented Reality (AR)</h2>
+                <p>Arahkan kamera ke <strong>QR Code Sasando</strong> untuk memproyeksikan Sasando asli secara utuh di ruang nyata Anda, lalu petik ke-14 senarnya.</p>
+                <div class="xr-card-actions">
+                  <button type="button" class="xr-btn-masuk" id="btn-xr-ar-cam">Scan QR via Kamera AR →</button>
+                  <button type="button" class="xr-btn-secondary" id="btn-xr-ar-sim">⚡ Simulasi Scan QR Cepat</button>
+                </div>
+              </article>
+
+              <!-- Card VR -->
+              <article class="xr-card">
+                <span class="xr-badge">🥽 MODE 02 • PANGGUNG 360°</span>
+                <h2>Mode Virtual Reality (VR 360°)</h2>
+                <p>Masuki suasana senja eksotis <strong>Sabana &amp; Pohon Lontar Pulau Rote</strong> dalam ruang 360°. Putar sudut pandang atau aktifkan Mode Stereo Cardboard.</p>
+                <div class="xr-card-actions">
+                  <button type="button" class="xr-btn-masuk" id="btn-xr-vr">Masuk Panggung VR 360° →</button>
+                  <button type="button" class="xr-btn-secondary" id="btn-xr-vr-stereo">🥽 Mode Stereo VR Cardboard</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="xr-menu-footer">
+              <button type="button" class="btn btn-outline btn-small xr-qr-open-btn" id="btn-open-xr-qr">📷 Lihat / Unduh QR Marker</button>
+              <span>Mendukung tombol keyboard <strong>1–9, 0, Q, W, E, R</strong></span>
+            </div>
+          </div>
+
+          <!-- Overlay Pemindai QR Code -->
+          <div id="ar-scanner-overlay" class="xr-scanner-overlay" hidden>
+            <div class="scanner-reticle">
+              <div class="scanner-laser"></div>
+              <p id="scanner-status-text">Arahkan Kamera ke QR Code Sasando</p>
+              <span>Kode Penanda: <b>SASANDO-XR-ROTE</b></span>
+            </div>
+            <div class="scanner-actions">
+              <button type="button" class="xr-btn-masuk" id="btn-xr-spawn-now">✨ Munculkan Sasando Sekarang</button>
+              <button type="button" class="xr-btn-secondary" id="btn-scanner-open-qr">Lihat / Unduh QR Marker</button>
+              <button type="button" class="xr-btn-secondary" id="btn-scanner-back">← Kembali</button>
+            </div>
+          </div>
+
+          <!-- HUD Interaktif Sasando XR -->
+          <div id="experience-hud" class="xr-hud" hidden>
+            <div class="xr-hud-top">
+              <button type="button" class="xr-hud-btn" id="btn-xr-return">← Menu Realita</button>
+              <div class="xr-hud-status">
+                <span class="xr-pill" id="mode-badge-text">AR AKTIF • SASANDO ASLI</span>
+                <span class="xr-pill xr-pill-gold" id="active-note-display">Nada: —</span>
+              </div>
+              <div class="xr-hud-top-right">
+                <button type="button" class="xr-hud-btn" id="btn-toggle-stereo" hidden>🥽 Stereo: OFF</button>
+                <button type="button" class="xr-hud-btn" id="btn-xr-reset-cam" title="Reset Sudut Pandang">↺</button>
+              </div>
+            </div>
+
+            <div class="xr-hud-bottom">
+              <div class="xr-song-controls">
+                <button type="button" class="xr-hud-btn" id="btn-song-bolelebo">🎵 Mainkan "Bolelebo"</button>
+                <button type="button" class="xr-hud-btn" id="btn-song-manalolo">🎶 Mainkan "Mana Lolo Banda"</button>
+                <button type="button" class="xr-btn-masuk xr-btn-strum" id="btn-xr-strum">✨ Petik Sapuan</button>
+              </div>
+              <div id="quick-string-bar" class="xr-string-bar"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 4. HALAMAN MARKER 3D (MODEL 3D SASANDO ASLI 360°) ===== -->
+   <!-- ===== 4. HALAMAN MARKER 3D (REDIRECT LINK & FRAME MENARIK) ===== -->
+      <div class="spa-page" data-page="eksplorasi-3d" data-title="Marker 3D" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman">
+            <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Marker 3D</span>
+          </nav>
+          <div class="eyebrow"><span class="eyebrow-line"></span>MODEL 3D INTERAKTIF 360°</div>
+          <h1>Marker 3D Sasando Asli</h1>
+          <p>
+            Jelajahi model 3D Sasando asli Pulau Rote dari segala arah (360°). Gunakan tombol di bawah untuk langsung masuk ke tampilan penuh atau salin tautannya.
+          </p>
+        </section>
+
+        <!-- Frame / Template Menarik Marker 3D -->
+        <section class="m3d-portal-section reveal" aria-label="Akses Marker 3D 360 derajat">
+          <div class="m3d-portal-frame">
+            <div class="m3d-portal-badge">
+              <span></span> MARKER 3D • 360° VIEW
+            </div>
+
+            <div class="m3d-portal-icon" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+
+            <h2>Klik di sini untuk masuk ke Marker 3D yang bisa dilihat dari segala arah</3h2>
+            <h5>Atau Salin Link Dibawah ini untuk menampilkan di halaman baru kemudain enter maka kamu akan melihat sasando di tampilakn dalam marker 3D</h5>
+            <p class="m3d-portal-desc">
+              Putar objek 3D Sasando secara bebas (depan, samping, belakang, atas), amati detail tabung bambu ukir dan haik daun lontar, serta petik dawai interaktifnya.
+            </p>
+
+            <!-- Kotak Salin Link -->
+            <div class="m3d-link-box">
+              <input
+                type="text"
+                id="m3d-share-url"
+                value="marker-3d.html"
+                readonly
+                aria-label="Tautan Marker 3D"
+              >
+              <button type="button" class="m3d-copy-btn" id="btn-copy-m3d-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin Link</span>
+              </button>
+            </div>
+
+            <!-- Tombol Masuk ke Link -->
+            <div class="m3d-portal-actions">
+              <a href="marker-3d.html" id="btn-enter-m3d-link" target="_blank" rel="noopener noreferrer" class="m3d-enter-btn">
+                Klik di Sini untuk Masuk ke Marker 3D →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Anatomi (Tetap Dipertahankan) -->
+        <section class="arvr-anatomy reveal">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span>KENALI SETIAP BAGIAN</div>
+              <h2>Anatomi Sasando</h2>
+            </div>
+            <p>Pilih bagian untuk membaca fungsi dan karakteristiknya.</p>
+          </div>
+
+          <div class="arvr-anatomy-grid">
+            <button class="anatomy-card active" type="button" data-anatomy="dawai" aria-pressed="true">
+              <span>01</span><strong>Dawai / Senar</strong>
+              <small>Dipetik untuk menghasilkan nada.</small>
+            </button>
+            <button class="anatomy-card" type="button" data-anatomy="bambu" aria-pressed="false">
+              <span>02</span><strong>Tabung Bambu</strong>
+              <small>Bagian utama tempat susunan dawai.</small>
+            </button>
+            <button class="anatomy-card" type="button" data-anatomy="haik" aria-pressed="false">
+              <span>03</span><strong>Haik / Resonator</strong>
+              <small>Anyaman daun lontar untuk memperkuat bunyi.</small>
+            </button>
+          </div>
+
+          <div class="anatomy-detail" id="anatomy-detail" aria-live="polite">
+            <strong>Dawai / Senar</strong>
+            <p>Dawai merupakan bagian yang dipetik menggunakan jari. Getaran dawai menghasilkan nada dengan karakter khas Sasando.</p>
+          </div>
+        </section>
+      </div>
+            
+
+   <!-- ===== 5. HALAMAN LAB VIRTUAL ===== -->
+      <div class="spa-page" data-page="lab-virtual" data-title="LAB Virtual" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman">
+            <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>LAB Virtual</span>
+          </nav>
+          <div class="eyebrow"><span class="eyebrow-line"></span>LABORATORIUM VIRTUAL</div>
+          <h1>LAB Virtual</h1>
+          <div class="lab-virtual-panel">
+            <span class="eyebrow">EKSPLORASI INTERAKTIF</span>
+            <h2>Masuk ke Ruang LAB Virtual Sasando</h2>
+            <p>Untuk pengalaman terbaik, pastikan Anda mengakses menggunakan browser <strong>Google Chrome, Mozilla Firefox, Microsoft Edge, atau Safari</strong> versi terbaru dengan koneksi internet yang stabil. Anda juga bisa menyalin tautannya terlebih dahulu.</p>
+
+            <!-- Kotak Salin Link -->
+            <div class="lab-link-box">
+              <input
+                type="text"
+                id="lab-share-url"
+                value="https://sites.google.com/view/laboratorium-lab-virtual/full-page-embed"
+                readonly
+                aria-label="Tautan LAB Virtual Sasando"
+              >
+              <button type="button" class="lab-copy-btn" id="btn-copy-lab-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Salin Link</span>
+              </button>
+            </div>
+
+            <!-- Tombol Masuk ke LAB Virtual -->
+            <div class="lab-portal-actions">
+              <a href="https://sites.google.com/view/sasando-virtual-lab/sasando-virtual" id="btn-enter-lab-link" target="_blank" rel="noopener noreferrer" class="lab-enter-btn">
+                Masuk Ruang LAB Virtual Sasando →
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 6. HALAMAN SASANDO VIRTUAL ===== -->
+      <div class="spa-page" data-page="sasando-virtual" data-title="Sasando Virtual" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman"><a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Sasando Virtual</span></nav>
+          <h1>Sasando Virtual</h1>
+          <p>Pengguna mencoba menyentuh atau memetik senar Sasando virtual dan mendengarkan suara yang dihasilkan.</p>
+        </section>
+
+        <section class="virtual-sasando-layout reveal">
+          <div class="sasando-play-area">
+            <div class="sasando-instrument">
+              <div class="sasando-top-ornament"></div>
+              <div class="sasando-body">
+                <div class="sasando-wood-pole">
+                  <div class="wood-carving top"></div>
+                  <div class="wood-carving middle"></div>
+                  <div class="wood-carving bottom"></div>
+                </div>
+                <div class="strings-wrapper" id="strings-wrapper">
+                  <div class="string" data-base-note="523.25"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="587.33"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="659.25"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="698.46"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="783.99"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="880.00"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="987.77"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="1046.50"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="1174.66"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="1318.51"><span class="key-label"></span></div>
+                  <div class="string" data-base-note="1396.91"><span class="key-label"></span></div>
+                </div>
+              </div>
+              <div class="sasando-bottom-base"></div>
+            </div>
+          </div>
+
+          <div class="sasando-guide-panel">
+            <div class="guide-card">
+              <h3>🎵 Pengaturan Suara</h3>
+              <p>Pilih jenis suara yang ingin Anda mainkan:</p>
+              <select id="tuning-select" class="tuning-select">
+                <option value="normal">Nada Normal</option>
+                <option value="bass">Nada Bas (Lebih Rendah)</option>
+                <option value="treble">Nada Tinggi (Lebih Nyaring)</option>
+              </select>
+            </div>
+            <div class="guide-card">
+              <h3>🎹 Cara Memainkan</h3>
+              <p>Gunakan keyboard komputer atau sentuh langsung dawai. Setiap tombol mewakili satu dawai melodi.</p>
+              <div class="keyboard-guide">
+                <div class="key-btn" data-key="1">1</div>
+                <div class="key-btn" data-key="2">2</div>
+                <div class="key-btn" data-key="3">3</div>
+                <div class="key-btn" data-key="4">4</div>
+                <div class="key-btn" data-key="5">5</div>
+                <div class="key-btn" data-key="6">6</div>
+                <div class="key-btn" data-key="7">7</div>
+                <div class="key-btn" data-key="8">8</div>
+                <div class="key-btn" data-key="9">9</div>
+                <div class="key-btn" data-key="0">0</div>
+                <div class="key-btn" data-key="-">-</div>
+                <div class="key-btn" data-key="=">+</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 7. HALAMAN LAGU DAERAH ===== -->
+      <div class="spa-page" data-page="lagu-daerah" data-title="Lagu Daerah" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman"><a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Lagu Daerah</span></nav>
+          <h1>Lagu Daerah</h1>
+          <p>Katalog lagu daerah yang direkomendasikan, dilengkapi judul lagu, notasi, dan audio.</p>
+        </section>
+
+        <section class="listen-section reveal">
+          <div class="audio-player-column">
+            <div class="audio-card-fixed">
+              <div class="eyebrow" style="margin-bottom: 5px; color: var(--orange-dark);"><span class="eyebrow-line"></span> AUDIO LAGU DAERAH</div>
+              <h3>Bolelebo (Sasando)</h3>
+              <p>Simak kelembutan nada yang dihasilkan dari petikan senar dan resonansi lontar.</p>
+              <audio controls preload="metadata" style="width: 100%;">
+                <source src="sasando.mp4" type="audio/mp4">
+                <source src="sasando.mp4" type="video/mp4">
+                Browser Anda tidak mendukung pemutar audio.
+              </audio>
+            </div>
+          </div>
+          <div class="listen-explanation">
+            <div class="eyebrow" style="margin-bottom: 15px;"><span class="eyebrow-line"></span> NOTASI &amp; MAKNA</div>
+            <h2>Pesona Petikan &amp; Bunyi</h2>
+            <div class="explain-card">
+              <h3>1. Keunikan Teknik Petikan</h3>
+              <p>Sasando tidak dimainkan dengan cara digesek atau ditiup, melainkan <strong>dipetik menggunakan ujung jari</strong> (biasanya jari telunjuk dan ibu jari).</p>
+            </div>
+            <div class="explain-card">
+              <h3>2. Rahasia Resonansi Daun Lontar</h3>
+              <p>Suara Sasando sangat khas dan tidak dimiliki alat musik petik lain. Rahasianya terletak pada bagian bernama <strong>Haik</strong>.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 8. HALAMAN ASISTEN AI ===== -->
+      <div class="spa-page" data-page="asisten" data-title="Asisten AI" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman"><a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Asisten AI</span></nav>
+          <h1>Asisten AI</h1>
+          <p>Asisten yang menjawab pertanyaan tentang Sasando dan memberikan rekomendasi lagu berdasarkan interaksi pengguna.</p>
+        </section>
+        <section class="assistant-layout">
+          <div class="assistant-card reveal">
+            <div class="assistant-header">
+              <div class="assistant-avatar" aria-hidden="true">✦</div>
+              <div><h2>Pemandu Sasando</h2><p>Siap menjawab pertanyaan dasar</p></div>
+              <span class="local-pill">LOKAL</span>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+              <div class="chat-message bot"><span class="chat-avatar">S</span><p>Halo! Saya pemandu Sasando. Tanyakan asal-usul, bagian alat, cara memainkan, atau cara memakai video pembelajaran.</p></div>
+            </div>
+            <div class="suggestion-row">
+              <button class="suggestion" type="button" data-prompt="Sasando berasal dari mana?">Asal Sasando</button>
+              <button class="suggestion" type="button" data-prompt="Apa itu haik atau resonator?">Apa itu haik?</button>
+              <button class="suggestion" type="button" data-prompt="Bagaimana cara memainkan Sasando?">Cara memainkan</button>
+            </div>
+            <form class="chat-form" id="chat-form" autocomplete="off">
+              <label class="sr-only" for="chat-input">Tulis pertanyaan</label>
+              <input id="chat-input" type="text" placeholder="Tulis pertanyaanmu di sini…" maxlength="200">
+              <button class="btn btn-primary" type="submit">Kirim <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="privacy-note">Pesan tidak dikirim ke layanan eksternal.</p>
+          </div>
+          <aside class="assistant-side reveal" style="--d:.1s">
+            <div class="eyebrow"><span class="eyebrow-line"></span>UI ADAPTIF</div>
+            <h3>Atur tampilan</h3>
+            <p>Pilih mode yang paling nyaman. Pilihan tersimpan di perangkatmu.</p>
+            <div class="ui-mode-control">
+              <label for="reading-mode">Mode tampilan</label>
+              <select id="reading-mode">
+                <option value="normal">Standar</option>
+                <option value="focus">Fokus membaca</option>
+                <option value="large">Teks besar</option>
+                <option value="contrast">Kontras tinggi</option>
+              </select>
+              <small>Perubahan diterapkan langsung ke seluruh halaman.</small>
+            </div>
+          </aside>
+        </section>
+      </div>
+
+      <!-- ===== 9. HALAMAN TENTANG KELOMPOK ===== -->
+      <div class="spa-page" data-page="tentang-kelompok" data-title="Tentang Kelompok" hidden>
+        <section class="page-hero compact-hero reveal">
+          <nav class="breadcrumb" aria-label="Jejak halaman">
+            <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Tentang Kelompok</span>
+          </nav>
+          <h1>Tentang Kelompok</h1>
+          <p>Nama anggota, identitas kelompok dan tujuan pembuatan proyek.</p>
+        </section>
+
+        <div class="report-panel reveal">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <div style="width: 50px; height: 50px; background: #fdf0e5; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--orange); flex-shrink: 0;">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div>
+              <h3 style="margin: 0 0 4px 0; font-size: 1.15rem; color: var(--ink); font-family: Georgia, serif;">Laporan Proyek Akhir</h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">Dokumen lengkap laporan kelompok 12 lihat dan download di samping.</p>
+            </div>
+          </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button
+              type="button"
+              id="btn-download-laporan"
+              class="btn"
+              data-file="Laporan Sasando.pdf"
+              data-filename="Laporan_Sasando_Kelompok12.pdf"
+              style="
+                background: #f3e5d8;
+                color: #5c3a21;
+                border: 1px solid #d7b89c;
+                padding: 12px 20px;
+                border-radius: 10px;
+                font-weight: 700;
+                cursor: pointer;
+              "
+            >
+              Lihat &amp; Download Laporan
+            </button>
+          </div>
+        </div>
+
+        <div class="content-card reveal">
+          <h3>Identitas Kelompok</h3>
+          <p><strong>Kelompok 12 - Eksplorasi Budaya Digital</strong></p>
+          <p>Tujuan proyek ini adalah untuk melestarikan dan memperkenalkan alat musik tradisional Sasando dari Pulau Rote, NTT, melalui media digital interaktif.</p>
+        </div>
+
+        <div class="content-card reveal">
+          <h3>Anggota Kelompok</h3>
+          <div class="member-grid">
+            <div class="member-card">
+              <div class="member-photo"><img src="feng.png" alt="Foto Fengki A. Nabunome" loading="lazy"></div>
+              <div class="member-info">
+                <h4>Identitas Anggota 1</h4>
+                <ul class="member-detail">
+                  <li><span>Nama</span><strong>Fengki A. Nabunome</strong></li>
+                  <li><span>NIM</span><strong>241555067</strong></li>
+                  <li><span>Program Studi</span><strong>Informatika</strong></li>
+                  <li><span>Semester</span><strong>Lima</strong></li>
+                  <li><span>Mata Kuliah</span><strong>Multimedia</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="member-card">
+              <div class="member-photo"><img src="jeni.jpeg" alt="Foto Jeni A. Liufeto" loading="lazy"></div>
+              <div class="member-info">
+                <h4>Identitas Anggota 2</h4>
+                <ul class="member-detail">
+                  <li><span>Nama</span><strong>Jeni A. Liufeto</strong></li>
+                  <li><span>NIM</span><strong>241555062</strong></li>
+                  <li><span>Program Studi</span><strong>Informatika</strong></li>
+                  <li><span>Semester</span><strong>Lima</strong></li>
+                  <li><span>Mata Kuliah</span><strong>Multimedia</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="member-card">
+              <div class="member-photo"><img src="efi.jpeg" alt="Foto Efi Nomleni" loading="lazy"></div>
+              <div class="member-info">
+                <h4>Identitas Anggota 3</h4>
+                <ul class="member-detail">
+                  <li><span>Nama</span><strong>Efi Nomleni</strong></li>
+                  <li><span>NIM</span><strong>241555059</strong></li>
+                  <li><span>Program Studi</span><strong>Informatika</strong></li>
+                  <li><span>Semester</span><strong>Lima</strong></li>
+                  <li><span>Mata Kuliah</span><strong>Multimedia</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-card reveal">
+        
+          
+        </div>
+      </div>
+
+   <!-- ===== 10. HALAMAN VIDEO INTERAKTIF (2 FRAME VIDEO × 5 MENIT) ===== -->
+<!-- ===== 10. HALAMAN VIDEO INTERAKTIF (2 FRAME VIDEO × 5 MENIT + INPUT PER FRAME) ===== -->
+<div class="spa-page" data-page="belajar" data-title="Video Interaktif" hidden>
+  <section class="page-hero compact-hero reveal">
+    <nav class="breadcrumb" aria-label="Jejak halaman">
+      <a href="#beranda">Beranda</a><span aria-hidden="true">/</span><span>Belajar Interaktif</span>
+    </nav>
+    <h1>Video Pembelajaran Interaktif</h1>
+    <p>Tonton 2 video pembelajaran Sasando (masing-masing berdurasi 5 menit). Setiap menit video akan berhenti otomatis untuk menampilkan pertanyaan. Setelah Video 1 selesai, halaman akan <strong>bergeser otomatis ke Video 2</strong>.</p>
+  </section>
+
+  <section class="learning-intro reveal" aria-labelledby="judul-progres">
+    <div>
+      <h2 id="judul-progres">Selesaikan 2 Video Pembelajaran</h2>
+      <p>Jawab total 10 checkpoint (5 di Video 1 &amp; 5 di Video 2). Setiap jawaban benar mendapatkan <strong>10 Poin</strong>.</p>
+    </div>
+    <div class="progress-card">
+      <div class="progress-label">
+        <span>Progres &amp; Skor Total</span>
+        <strong id="learning-progress-text">0 / 100 Poin</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Progres pembelajaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="learning-progress-bar"></span>
+      </div>
+      <button class="text-button" id="reset-learning" type="button">↺ Ulangi semua pembelajaran</button>
+    </div>
+  </section>
+
+  <div class="completion-panel" id="learning-complete" hidden role="status">
+    <div class="completion-icon" aria-hidden="true">🏆</div>
+    <div>
+      <h2>Luar Biasa! Anda Hebat!</h2>
+      <p>Kamu telah menyelesaikan kedua video dan mengumpulkan total <strong id="final-total-score">0</strong> / <strong>100 Poin</strong>.</p>
+    </div>
+    <a class="btn btn-primary btn-small" href="#asisten" style="margin-left:auto;">Tanya Asisten →</a>
+  </div>
+
+  <style>
+    .video-frame-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 280px;
+      background: #140f0c;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-frame-box video {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      display: block;
+      background: #140f0c;
+    }
+    .video-source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #faf5ef;
+      border: 1px solid #e6d7c5;
+      font-size: 0.88rem;
+    }
+    .video-source-meta {
+      color: #5c493b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .video-pick-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: #f3e5d8;
+      color: #5c3a21;
+      border: 1px solid #d7b89c;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .video-pick-label input[type="file"] {
+      display: none;
+    }
+  </style>
+
+  <section class="lesson-list" aria-label="Materi video" style="display:grid; gap:28px;">
+
+    <!-- ===== FRAME VIDEO 1 (5 MENIT = 5 PERTANYAAN) ===== -->
+    <article class="lesson-card" data-lesson="1" id="materi-video-1">
+      <div class="lesson-head">
+        <span class="lesson-number">1</span>
+        <div>
+          <div class="eyebrow">VIDEO 1 • DURASI 5 MENIT</div>
+          <h2>Bagian 1: Sejarah, Asal-Usul &amp; Anatomi Sasando</h2>
+          <p>Pelajari asal-usul Sasando, pengenalan AR/VR, dan bagian-bagian utama alat musik.</p>
+        </div>
+        <span class="lesson-state" id="state-video-1">Siap dipelajari</span>
+      </div>
+
+      <div class="responsive-video-grid">
+        <div class="lesson-video-column">
+          <div class="video-frame-box" id="video-container-1">
+            <video id="local-video-1" controls preload="metadata" playsinline controlsList="nodownload">
+              <source src="video interaktif 1.mp4" type="video/mp4">
+              Browser Anda tidak mendukung tag video.
+            </video>
+          </div>
+
+          <div class="video-source-bar">
+            <span class="video-source-meta" id="video-filename-1">Sumber aktif: video  interaktif.mp4</span>
+            <label class="video-pick-label" for="input-video-1">
+              <span>Pilih Video 1</span>
+              <input type="file" id="input-video-1" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov">
+            </label>
+          </div>
+
+          <div class="video-tip-box">
+            <p><strong>📌 Arahan Video 1:</strong> Input video khusus Frame 1 di atas untuk memuat file lokal. Pertanyaan muncul pada menit ke-<strong>1, 2, 3, 4, dan 5</strong>, lalu otomatis bergeser ke Video 2.</p>
+          </div>
+        </div>
+
+        <aside class="quiz-panel checkpoint-panel" id="quiz-panel-1" aria-label="Kuis checkpoint video 1">
+          <div class="quiz-heading">
+            <span class="quiz-icon" aria-hidden="true">?</span>
+            <div>
+              <div class="eyebrow">KUIS VIDEO 1 (5 SOAL)</div>
+              <h3 id="q-title-1">Putar Video 1 untuk memulai pembelajaran.</h3>
+            </div>
+          </div>
+          <div class="checkpoint-meta">
+            <span id="q-checkpoint-1">Checkpoint 0 dari 5</span>
+            <span>Skor Total: <b class="global-score-val">0</b></span>
+          </div>
+          <div class="checkpoint-track"><span id="q-progress-1" style="width:0%;"></span></div>
+          <p class="quiz-idle" id="q-idle-1">Video 1 akan berhenti otomatis setiap 1 menit untuk menampilkan pertanyaan.</p>
+          <form class="quiz-form" id="q-form-1" hidden>
+            <fieldset class="quiz-options">
+              <legend class="sr-only">Pilih satu jawaban</legend>
+              <div id="q-options-1" style="display:grid; gap:8px;"></div>
+            </fieldset>
+            <div class="quiz-feedback" id="q-feedback-1" role="status" aria-live="polite" style="margin-top:10px; font-weight:700;"></div>
+          </form>
+          <div class="quiz-finished" id="q-finished-1" hidden>
+            <strong>✓ Video 1 selesai!</strong>
+            <p>Menggeser ke Video 2 secara otomatis…</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- ===== FRAME VIDEO 2 (5 MENIT = 5 PERTANYAAN) ===== -->
+    <article class="lesson-card" data-lesson="2" id="materi-video-2">
+      <div class="lesson-head">
+        <span class="lesson-number">2</span>
+        <div>
+          <div class="eyebrow">VIDEO 2 • DURASI 5 MENIT</div>
+          <h2>Bagian 2: Sasando Virtual, Asisten AI &amp; Pelestarian</h2>
+          <p>Pelajari cara memainkan Sasando virtual, fitur interaktif, serta peran teknologi dalam pelestarian budaya.</p>
+        </div>
+        <span class="lesson-state" id="state-video-2">Menunggu Video 1</span>
+      </div>
+
+      <div class="responsive-video-grid">
+        <div class="lesson-video-column">
+          <div class="video-frame-box" id="video-container-2">
+            <video id="local-video-2" controls preload="metadata" playsinline controlsList="nodownload">
+              <source src="video interaktif 2.mp4" type="video/mp4">
+              Browser Anda tidak mendukung tag video.
+            </video>
+          </div>
+
+          <div class="video-source-bar">
+            <span class="video-source-meta" id="video-filename-2">Sumber aktif: video-interaktif-2.mp4</span>
+            <label class="video-pick-label" for="input-video-2">
+              <span>Pilih Video 2</span>
+              <input type="file" id="input-video-2" accept="video/mp4,video/webm,video/ogg,video/quicktime,.mp4,.webm,.ogg,.mov">
+            </label>
+          </div>
+
+          <div class="video-tip-box">
+            <p><strong>📌 Arahan Video 2:</strong> Input video khusus Frame 2 di atas untuk memuat file lokal kedua. Pertanyaan muncul pada menit ke-<strong>1, 2, 3, 4, dan 5</strong>.</p>
+          </div>
+        </div>
+
+        <aside class="quiz-panel checkpoint-panel" id="quiz-panel-2" aria-label="Kuis checkpoint video 2">
+          <div class="quiz-heading">
+            <span class="quiz-icon" aria-hidden="true">?</span>
+            <div>
+              <div class="eyebrow">KUIS VIDEO 2 (5 SOAL)</div>
+              <h3 id="q-title-2">Putar Video 2 setelah Video 1 selesai.</h3>
+            </div>
+          </div>
+          <div class="checkpoint-meta">
+            <span id="q-checkpoint-2">Checkpoint 0 dari 5</span>
+            <span>Skor Total: <b class="global-score-val">0</b></span>
+          </div>
+          <div class="checkpoint-track"><span id="q-progress-2" style="width:0%;"></span></div>
+          <p class="quiz-idle" id="q-idle-2">Video 2 akan berhenti otomatis setiap 1 menit untuk menampilkan pertanyaan.</p>
+          <form class="quiz-form" id="q-form-2" hidden>
+            <fieldset class="quiz-options">
+              <legend class="sr-only">Pilih satu jawaban</legend>
+              <div id="q-options-2" style="display:grid; gap:8px;"></div>
+            </fieldset>
+            <div class="quiz-feedback" id="q-feedback-2" role="status" aria-live="polite" style="margin-top:10px; font-weight:700;"></div>
+          </form>
+          <div class="quiz-finished" id="q-finished-2" hidden>
+            <strong>✓ Semua checkpoint Video 2 selesai!</strong>
+            <p>Selamat, kamu telah menyelesaikan seluruh pembelajaran.</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+  </section>
+</div>
+   
+         
+
+
+<!-- ===== MODAL KARTU MARKER 3D ===== -->
+<div id="marker-modal" class="custom-modal" hidden>
+  <div class="custom-modal-card">
+    <button type="button" class="custom-modal-close" id="btn-close-m3d-modal">✕</button>
+    <span class="eyebrow" style="justify-content:center;">MARKER 3D AUGMENTED REALITY</span>
+    <h3>Kartu Marker Sasando</h3>
+    <p>Pindai marker ini di mode Kamera AR atau cetak di atas kertas datar.</p>
+    <div class="qr-canvas-wrap">
+      <canvas id="marker-card-canvas" width="240" height="240"></canvas>
+    </div>
+    <div class="custom-modal-actions">
+      <button type="button" class="btn btn-primary btn-small" id="btn-download-m3d-card">Unduh Marker (PNG)</button>
+      <button type="button" class="btn btn-outline btn-small" id="btn-modal-open-m3d-ar">Buka Kamera Scan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST NOTIFIKASI ===== -->
+<div id="custom-toast" class="custom-toast" aria-live="polite"></div>
+
+<button class="to-top" id="to-top" type="button" aria-label="Kembali ke atas" hidden>↑</button>
+
+<!-- JavaScript Utama (Terhubung) -->
+<script src="javascript.js" defer></script>
+</body>
+</html>
